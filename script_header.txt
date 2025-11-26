@@ -1,0 +1,27 @@
+// Application State
+const state = {
+    currentView: 'roleSelection',
+    selectedDate: null,
+    selectedTime: null,
+    currentMonth: new Date().getMonth(),
+    currentYear: new Date().getFullYear(),
+    appointments: []
+};
+
+// Doctor Credentials
+const DOCTOR_CREDENTIALS = {
+    id: '20062006',
+    password: 'khaleel12ka4'
+};
+
+// Time Slots Configuration (20-minute intervals)
+const TIME_SLOTS = [
+    '09:00 AM', '09:20 AM', '09:40 AM',
+    '10:00 AM', '10:20 AM', '10:40 AM',
+    '11:00 AM', '11:20 AM', '11:40 AM',
+    '12:00 PM', '12:20 PM', '12:40 PM',
+    '02:00 PM', '02:20 PM', '02:40 PM',
+    '03:00 PM', '03:20 PM', '03:40 PM',
+    '04:00 PM', '04:20 PM', '04:40 PM',
+    '05:00 PM', '05:20 PM', '05:40 PM'
+];

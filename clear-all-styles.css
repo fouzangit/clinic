@@ -1,0 +1,21 @@
+.header-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+    align-items: center;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, hsl(0, 70%, 60%) 0%, hsl(15, 80%, 55%) 100%);
+    color: white;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, hsl(0, 70%, 65%) 0%, hsl(15, 80%, 60%) 100%);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.btn-danger:active {
+    transform: translateY(0);
+}

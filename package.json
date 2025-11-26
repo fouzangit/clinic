@@ -1,0 +1,17 @@
+{
+  "name": "clinic-appointment-system",
+  "version": "1.0.0",
+  "description": "Backend for Clinic Appointment System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "socket.io": "^4.8.1",
+    "@supabase/supabase-js": "^2.38.0",
+    "dotenv": "^16.4.5"
+  }
+}

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunshine Dental Clinic | Book Your Appointment</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Role Selection View -->
+    <div id="roleSelectionView" class="view active">
+        <div class="container">
+            <div class="header-section">
+                <h1 class="main-title">Welcome to Sunshine Dental Clinic</h1>
+                <p class="subtitle">Select your role to continue</p>
+            </div>
+            <div class="role-cards">
+                <div class="role-card" id="patientCard">
+                    <div class="card-icon">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <h2>Patient</h2>
+                    <p>Book an appointment with our doctors</p>
+                    <button class="btn btn-primary" onclick="showPatientPortal()">Continue as Patient</button>
+                </div>
+                <div class="role-card" id="doctorCard">
+                    <div class="card-icon">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                        </svg>
+                    </div>
+                    <h2>Doctor</h2>
+                    <p>View and manage your appointments</p>
+                    <button class="btn btn-primary" onclick="showDoctorLogin()">Continue as Doctor</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Patient Portal View -->
+    <div id="patientView" class="view">
+        <div class="container">
+            <div class="header-bar">
+                <button class="btn-back" onclick="showRoleSelection()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M12 19l-7-7 7-7" />
+                    </svg>
+                    Back
+                </button>
+                <h1>Book Appointment</h1>
+            </div>
+            <div class="booking-container">
+                <div class="calendar-section">
+                    <h2>Select Date</h2>
+                    <div class="calendar-controls">
+                        <button class="btn-icon" id="prevMonth">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M15 18l-6-6 6-6" />
+                            </svg>
+                        </button>
+                        <span class="month-year" id="monthYear"></span>
+                        <button class="btn-icon" id="nextMonth">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M9 18l6-6-6-6" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="calendar" id="calendar"></div>
+                </div>
+                <div class="timeslots-section" id="timeslotsSection" style="display: none;">
+                    <h2>Available Time Slots</h2>
+                    <p class="selected-date-display" id="selectedDateDisplay"></p>
+                    <div class="timeslots-grid" id="timeslotsGrid"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Confirm Appointment</h2>
+                <button class="btn-close" onclick="closeBookingModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6L6 18M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="appointment-summary" id="appointmentSummary"></div>
+                <div class="form-group">
+                    <label for="patientName">Your Name</label>
+                    <input type="text" id="patientName" class="form-input" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="patientPhone">Phone Number</label>
+                    <input type="tel" id="patientPhone" class="form-input" placeholder="Enter your phone number"
+                        required>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeBookingModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="confirmBooking()">Confirm Booking</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Doctor Login View -->
+    <div id="doctorLoginView" class="view">
+        <div class="container">
+            <div class="header-bar">
+                <button class="btn-back" onclick="showRoleSelection()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M12 19l-7-7 7-7" />
+                    </svg>
+                    Back
+                </button>
+                <h1>Doctor Login</h1>
+            </div>
+            <div class="login-container">
+                <div class="login-card">
+                    <div class="login-icon">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                    </div>
+                    <h2>Secure Access</h2>
+                    <p>Enter your credentials to access the doctor dashboard</p>
+                    <form id="loginForm" onsubmit="handleDoctorLogin(event)">
+                        <div class="form-group">
+                            <label for="doctorId">Doctor ID</label>
+                            <input type="text" id="doctorId" class="form-input" placeholder="Enter your doctor ID"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label for="doctorPassword">Password</label>
+                            <input type="password" id="doctorPassword" class="form-input"
+                                placeholder="Enter your password" required>
+                        </div>
+                        <div id="loginError" class="error-message"></div>
+                        <button type="submit" class="btn btn-primary btn-block">Login</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Doctor Dashboard View -->
+    <div id="doctorDashboardView" class="view">
+        <div class="container">
+            <div class="header-bar">
+                <h1>Doctor Dashboard</h1>
+                <div>
+                    <button class="btn btn-danger" onclick="clearAllAppointments()" style="margin-right: 1rem;">Clear
+                        All Appointments</button>
+                    <button class="btn btn-secondary" onclick="logout()">Logout</button>
+                </div>
+            </div>
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <path d="M16 2v4M8 2v4M3 10h18"></path>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <p class="stat-label">Total Appointments</p>
+                        <p class="stat-value" id="totalAppointments">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 6v6l4 2"></path>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <p class="stat-label">Today's Appointments</p>
+                        <p class="stat-value" id="todayAppointments">0</p>
+                    </div>
+                </div>
+            </div>
+            <div class="appointments-section">
+                <h2>All Appointments</h2>
+                <div id="appointmentsList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
